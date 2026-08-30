@@ -6,19 +6,33 @@ yarn-debug.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# Dependencies
+node_modules/
+
+# Production build output & cache
+dist/
+dist-ssr/
+.cache/
+.tmp/
+*.tsbuildinfo
+
+# Environment & Secret files
 .env
 .env.*
-.cache
+!.env.example
+*.pem
+*.key
+*.cert
+*.pfx
+*.p12
+*.crt
 
-# Editor directories and files
+# Editor and OS files
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj
