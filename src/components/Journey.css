@@ -1,0 +1,53 @@
+.journey-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.journey-item {
+  display: grid;
+  grid-template-columns: 160px 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 1.85rem;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.journey-item:hover {
+  background: rgba(13, 13, 13, 0.025);
+}
+
+.journey-period {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--lime);
+  letter-spacing: 0.01em;
+}
+
+.journey-title {
+  font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.journey-place {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.journey-status {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .journey-item {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .journey-status {
+    width: fit-content;
+  }
+}

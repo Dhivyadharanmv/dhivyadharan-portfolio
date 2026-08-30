@@ -1,0 +1,48 @@
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  margin: -5px;
+  border-radius: 50%;
+  background: var(--accent);
+  pointer-events: none;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  mix-blend-mode: exclusion;
+  transition: width var(--dur-fast) var(--ease-out), height var(--dur-fast) var(--ease-out), margin var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+  will-change: transform;
+}
+
+.custom-cursor.is-hover {
+  width: 34px;
+  height: 34px;
+  margin: -17px;
+}
+
+.custom-cursor.is-label {
+  width: 92px;
+  height: 92px;
+  margin: -46px;
+  background: var(--accent);
+  mix-blend-mode: normal;
+}
+
+.custom-cursor-label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper);
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .custom-cursor {
+    display: none;
+  }
+}

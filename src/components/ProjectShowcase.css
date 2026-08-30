@@ -1,0 +1,251 @@
+.work {
+  padding-bottom: 0;
+}
+
+.project-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card {
+  position: sticky;
+  top: var(--stack-top, 6vh);
+  height: 88vh;
+  min-height: 560px;
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.project-card-inner {
+  position: relative;
+  height: 100%;
+  border-radius: clamp(4px, 0.6vw, 10px);
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.35);
+}
+
+/* Variant 1 (lime slot) — deep black panel, orange accents */
+.project-card-inner--lime {
+  background: var(--bg-dark);
+  color: var(--paper);
+}
+.project-card-inner--lime .project-card-meta,
+.project-card-inner--lime .project-card-desc {
+  color: var(--paper-muted);
+}
+.project-card-inner--lime .project-card-number {
+  color: var(--paper);
+}
+.project-card-inner--lime .tag {
+  border-color: var(--border-on-dark-strong);
+  color: var(--paper-muted);
+}
+.project-card-inner--lime .btn-outline {
+  color: var(--paper);
+  border-color: var(--border-on-dark-strong);
+}
+.project-card-inner--lime .btn-outline:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Variant 2 (violet slot) — warm off-white panel, black type, orange rule */
+.project-card-inner--violet {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+/* Variant 3 (cyan slot) — deep black panel again, completes the rhythm */
+.project-card-inner--cyan {
+  background: var(--bg-dark);
+  color: var(--paper);
+}
+.project-card-inner--cyan .project-card-meta,
+.project-card-inner--cyan .project-card-desc {
+  color: var(--paper-muted);
+}
+.project-card-inner--cyan .project-card-number {
+  color: var(--paper);
+}
+.project-card-inner--cyan .tag {
+  border-color: var(--border-on-dark-strong);
+  color: var(--paper-muted);
+}
+.project-card-inner--cyan .btn-outline {
+  color: var(--paper);
+  border-color: var(--border-on-dark-strong);
+}
+.project-card-inner--cyan .btn-outline:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Large watermark number, drifts subtly on scroll */
+.project-card-bignum {
+  position: absolute;
+  top: 50%;
+  left: clamp(1.5rem, 4vw, 4rem);
+  transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(8rem, 22vw, 20rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+  opacity: 0.08;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.project-card-grid {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 680px;
+}
+
+/* Alternating (odd) cards push content to the right for controlled asymmetry */
+.project-card--alt .project-card-grid {
+  margin-left: auto;
+}
+
+.project-card--alt .project-mark {
+  right: auto;
+  left: -4%;
+}
+
+.project-card--alt .project-card-bignum {
+  left: auto;
+  right: clamp(1.5rem, 4vw, 4rem);
+}
+
+.project-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.project-card-number {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.project-card-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(2.2rem, 5.6vw, 4.6rem);
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+  color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+}
+
+.project-card-inner--violet .project-card-title {
+  -webkit-text-stroke-color: var(--ink);
+}
+.project-card-inner--lime .project-card-title,
+.project-card-inner--cyan .project-card-title {
+  -webkit-text-stroke-color: var(--accent);
+}
+
+.project-card-desc {
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  color: var(--ink-muted);
+  max-width: 46ch;
+}
+
+.project-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-card-link {
+  width: fit-content;
+  margin-top: 0.5rem;
+}
+
+.project-mark {
+  position: absolute;
+  right: -4%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(260px, 30vw, 460px);
+  height: clamp(260px, 30vw, 460px);
+  fill: none;
+  opacity: 0.5;
+  z-index: 1;
+  will-change: transform;
+}
+
+.project-mark--lime,
+.project-mark--cyan {
+  stroke: var(--accent);
+}
+.project-mark--violet {
+  stroke: var(--ink);
+}
+.project-mark circle:last-child {
+  stroke: none;
+}
+.project-mark--lime circle:last-child,
+.project-mark--cyan circle:last-child {
+  fill: var(--accent);
+}
+.project-mark--violet circle:last-child {
+  fill: var(--ink);
+}
+
+.container.project-card-grid {
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+@media (max-width: 860px) {
+  .project-card {
+    position: relative;
+    top: 0;
+    height: auto;
+    min-height: 0;
+    padding-bottom: 1.5rem;
+  }
+  .project-card-inner {
+    padding-block: 2.5rem;
+  }
+  .project-card-grid,
+  .project-card--alt .project-card-grid {
+    margin-left: 0;
+  }
+  .project-mark,
+  .project-card--alt .project-mark {
+    opacity: 0.22;
+    width: 58vw;
+    height: 58vw;
+    right: -12%;
+    left: auto;
+  }
+  .project-card-bignum,
+  .project-card--alt .project-card-bignum {
+    font-size: clamp(6rem, 26vw, 10rem);
+    left: clamp(1rem, 4vw, 2rem);
+    right: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-card-title {
+    -webkit-text-stroke-width: 1px;
+  }
+}
